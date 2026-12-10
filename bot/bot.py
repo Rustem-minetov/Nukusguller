@@ -54,7 +54,11 @@ def load_env(path: Path) -> None:
 load_env(ENV_PATH)
 
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "").strip()
-WEBAPP_URL = os.environ.get("WEBAPP_URL", "").strip()
+DEFAULT_WEBAPP_URL = "https://nukusguller-eight.vercel.app/"
+WEBAPP_URL = os.environ.get("WEBAPP_URL", "").strip() or DEFAULT_WEBAPP_URL
+# Older bot deployments may still carry the temporary tunnel URL.
+if urlparse(WEBAPP_URL).hostname == "priority-among-admission-photos.trycloudflare.com":
+    WEBAPP_URL = DEFAULT_WEBAPP_URL
 ADMIN_CHAT_ID_RAW = os.environ.get("ADMIN_CHAT_ID", "").strip()
 ADMIN_CHAT_ID: int | None = int(ADMIN_CHAT_ID_RAW) if re.fullmatch(r"-?\d+", ADMIN_CHAT_ID_RAW) else None
 
@@ -62,6 +66,7 @@ logging.basicConfig(
     format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
     level=logging.INFO,
 )
+logging.getLogger("httpx").setLevel(logging.WARNING)
 logger = logging.getLogger("nukus_guller_bot")
 
 # Справочники синхронизированы с app.js для проверки сумм на сервере
@@ -74,6 +79,12 @@ PRODUCTS: dict[str, dict[str, Any]] = {
     "sunflower": {"name": "Букет с подсолнухами", "price": 340000},
     "pink-tulip": {"name": "Розовые тюльпаны", "price": 310000},
     "box": {"name": "Розы в коробке", "price": 920000},
+    "gypsophila": {"name": "Облако гипсофилы", "price": 360000},
+    "hydrangea": {"name": "Голубая гортензия", "price": 490000},
+    "chrysanthemum": {"name": "Белые хризантемы", "price": 320000},
+    "chamomile": {"name": "Садовые ромашки", "price": 260000},
+    "lily": {"name": "Белые лилии", "price": 560000},
+    "basket": {"name": "Цветочная корзина", "price": 1150000},
 }
 
 SIZES: dict[str, dict[str, Any]] = {
@@ -88,6 +99,11 @@ MONO_FLOWERS: dict[str, dict[str, Any]] = {
     "white-tulip": {"name": "Белые тюльпаны", "stem_price": 22000},
     "pink-tulip": {"name": "Розовые тюльпаны", "stem_price": 22000},
     "peony": {"name": "Светлые пионы", "stem_price": 65000},
+    "hydrangea": {"name": "Гортензия", "stem_price": 95000},
+    "lily": {"name": "Лилия", "stem_price": 55000},
+    "chrysanthemum": {"name": "Хризантема", "stem_price": 28000},
+    "gypsophila": {"name": "Гипсофила", "stem_price": 32000},
+    "chamomile": {"name": "Ромашка", "stem_price": 18000},
     "sunflower": {"name": "Подсолнухи", "stem_price": 30000},
 }
 

@@ -6,7 +6,13 @@ const products = [
   { id: 'scarlet', name: 'Красные розы', category: 'Розы', stems: 'Розы, красный оттенок', price: 790000, image: 'scarlet.jpg', description: 'Букет из насыщенных красных роз.' },
   { id: 'sunflower', name: 'Букет с подсолнухами', category: 'Сборные', stems: 'Подсолнухи и зелень', price: 340000, image: 'sunflower.jpg', description: 'Тёплый летний букет с подсолнухами.' },
   { id: 'pink-tulip', name: 'Розовые тюльпаны', category: 'Тюльпаны', stems: 'Тюльпаны, светлая упаковка', price: 310000, image: 'pink-tulip.jpg', description: 'Розовые тюльпаны в светлой упаковке.' },
-  { id: 'box', name: 'Розы в коробке', category: 'В коробке', stems: 'Розы, декоративная коробка', price: 920000, image: 'box.jpg', description: 'Розы в подарочной коробке.' }
+  { id: 'box', name: 'Розы в коробке', category: 'В коробке', stems: 'Розы, декоративная коробка', price: 920000, image: 'box.jpg', description: 'Розы в подарочной коробке.' },
+  { id: 'gypsophila', name: 'Облако гипсофилы', category: 'Гипсофилы', stems: 'Гипсофила, матовая упаковка', price: 360000, image: 'gypsophila.jpg', description: 'Воздушный объёмный букет из нежной гипсофилы.' },
+  { id: 'hydrangea', name: 'Голубая гортензия', category: 'Гортензии', stems: 'Гортензия, светлая упаковка', price: 490000, image: 'hydrangea.jpg', description: 'Пышная пастельно-голубая гортензия в матовой упаковке.' },
+  { id: 'chrysanthemum', name: 'Белые хризантемы', category: 'Хризантемы', stems: 'Хризантемы, эвкалипт, крафт', price: 320000, image: 'chrysanthemum.jpg', description: 'Стойкие белые и кремовые хризантемы с эвкалиптом.' },
+  { id: 'chamomile', name: 'Садовые ромашки', category: 'Ромашки', stems: 'Ромашки, атласная лента', price: 260000, image: 'chamomile.jpg', description: 'Лёгкий и душевный букет из свежих садовых ромашек.' },
+  { id: 'lily', name: 'Белые лилии', category: 'Лилии', stems: 'Восточные лилии, эвкалипт', price: 560000, image: 'lily.jpg', description: 'Элегантный букет из белых и нежно-розовых лилий.' },
+  { id: 'basket', name: 'Цветочная корзина', category: 'Корзины', stems: 'Розы, пионы, эвкалипт', price: 1150000, image: 'basket.jpg', description: 'Большая подарочная корзина с розами, пионами и зеленью.' }
 ];
 
 const sizes = [
@@ -21,6 +27,11 @@ const monoFlowers = [
   { id: 'white-tulip', name: 'Белые тюльпаны', stemPrice: 22000, image: 'tulip.jpg' },
   { id: 'pink-tulip', name: 'Розовые тюльпаны', stemPrice: 22000, image: 'pink-tulip.jpg' },
   { id: 'peony', name: 'Светлые пионы', stemPrice: 65000, image: 'peony.jpg' },
+  { id: 'hydrangea', name: 'Гортензия', stemPrice: 95000, image: 'hydrangea.jpg' },
+  { id: 'lily', name: 'Лилия', stemPrice: 55000, image: 'lily.jpg' },
+  { id: 'chrysanthemum', name: 'Хризантема', stemPrice: 28000, image: 'chrysanthemum.jpg' },
+  { id: 'gypsophila', name: 'Гипсофила', stemPrice: 32000, image: 'gypsophila.jpg' },
+  { id: 'chamomile', name: 'Ромашка', stemPrice: 18000, image: 'chamomile.jpg' },
   { id: 'sunflower', name: 'Подсолнухи', stemPrice: 30000, image: 'sunflower.jpg' }
 ];
 
@@ -34,8 +45,9 @@ const monoWraps = [
 const builderPresets = [
   { label: '15 красных роз', stems: { 'scarlet-rose': 15 } },
   { label: 'Нежный микс · 15', stems: { 'pink-rose': 7, 'white-tulip': 8 } },
+  { label: 'Облачный · 9', stems: { hydrangea: 2, gypsophila: 4, 'pink-rose': 3 } },
+  { label: 'Летний · 13', stems: { chamomile: 10, sunflower: 3 } },
   { label: 'Яркий микс · 15', stems: { 'scarlet-rose': 5, 'pink-rose': 5, 'pink-tulip': 5 } },
-  { label: 'Солнечный · 11', stems: { sunflower: 3, 'white-tulip': 8 } },
   { label: 'Очистить', stems: {} }
 ];
 
@@ -60,7 +72,7 @@ const nukusSpots = [
   { name: 'Аэропорт / Вокзал', lat: 42.4875, lng: 59.6230 }
 ];
 
-const categories = ['Все', 'Розы', 'Тюльпаны', 'Пионы', 'Сборные', 'В коробке'];
+const categories = ['Все', 'Розы', 'Тюльпаны', 'Пионы', 'Гортензии', 'Хризантемы', 'Лилии', 'Гипсофилы', 'Ромашки', 'Сборные', 'В коробке', 'Корзины'];
 const budgets = [
   { key: 'all', label: 'Любая цена' },
   { key: '300', label: 'До 300 тыс.' },
@@ -177,7 +189,10 @@ function hydrateState() {
   activeAddressId = readStorage('ng_active_address', null);
   if (!addresses.some(a => a.id === activeAddressId)) activeAddressId = addresses[0]?.id || null;
   const rawOrders = readStorage('ng_orders', []);
-  if (Array.isArray(rawOrders)) orders = rawOrders.slice(0, 20);
+  if (Array.isArray(rawOrders)) orders = rawOrders.slice(0, 20).map(order => ({
+    ...order,
+    modeLabel: order.modeLabel === 'Оформлена' ? 'Не отправлена' : order.modeLabel
+  }));
   const rawProfile = readStorage('ng_profile', {});
   if (rawProfile && typeof rawProfile === 'object') {
     profile = { name: String(rawProfile.name || ''), phone: String(rawProfile.phone || '') };
@@ -373,6 +388,7 @@ function resultsLabel() {
 
 function catalogPage() {
   return `<h1 class="sr-only">Каталог букетов Nukus Guller</h1>
+    <div class="demo-notice"><strong>Демо для магазина</strong><span>Фото, состав и цены пока примерные. Их заменим на данные магазина перед запуском.</span></div>
     <div class="search-row">
       <label class="search-box">${svg('search')}<input id="catalog-search" type="search" placeholder="Поиск по цветам и букетам" aria-label="Поиск букетов" autocomplete="off"></label>
       <button class="sort-button ${sort !== 'default' ? 'sorted' : ''}" data-action="sort" aria-label="Сортировать по цене" title="Сортировать по цене">${svg('sliders')}</button>
@@ -417,7 +433,7 @@ function savedAddressCardHtml(addr, inPicker = false) {
 }
 
 function locationsPage() {
-  return `<div class="page-head"><h1>Адреса</h1><p>Сохранённые точки доставки и филиалы магазина.</p></div>
+  return `<div class="page-head"><h1>Адреса</h1><p>Сохранённые точки доставки и примеры филиалов магазина.</p></div>
     <div class="segmented" role="tablist">
       <button class="${locationsTab === 'my' ? 'active' : ''}" data-loc-tab="my">Мои адреса (${addresses.length})</button>
       <button class="${locationsTab === 'shops' ? 'active' : ''}" data-loc-tab="shops">Филиалы (${branches.length})</button>
@@ -439,11 +455,11 @@ function locationsPage() {
             </div>
           </article>`).join('')}
         </div>
-        <div class="info-card">Для самовывоза выбери нужный филиал при оформлении заявки. Часы работы уточняй у менеджера.</div>`}`;
+        <div class="info-card">Адреса филиалов приведены для демонстрации. Перед запуском их нужно подтвердить у магазина.</div>`}`;
 }
 
 function ordersPage() {
-  return `<div class="page-head"><h1>Мои заявки</h1><p>История оформленных заказов на этом устройстве.</p></div>
+  return `<div class="page-head"><h1>Мои заявки</h1><p>История на этом устройстве. Заявки из браузера нужно самостоятельно отправить магазину.</p></div>
     ${orders.length
       ? `<div class="orders-list">${orders.map(o => `<article class="order-card">
           <div class="order-head">
@@ -1192,7 +1208,7 @@ function renderCheckoutSheet() {
       </div>
 
       <div class="checkout-section">
-        <div class="checkout-section-head"><strong>5. Способ оплаты</strong></div>
+        <div class="checkout-section-head"><strong>5. Предпочтительный способ оплаты</strong></div>
         <div class="payment-grid">
           <button type="button" class="payment-card ${d.payment === 'card' ? 'active' : ''}" data-payment="card">
             ${svg('card')}
@@ -1205,6 +1221,7 @@ function renderCheckoutSheet() {
             <span>Курьеру или в магазине при получении</span>
           </button>
         </div>
+        <p class="checkout-note">Сейчас оплата на сайте не принимается. Менеджер уточнит сумму и способ оплаты после подтверждения заявки.</p>
       </div>
 
       <div class="checkout-section">
@@ -1226,8 +1243,8 @@ function renderCheckoutSheet() {
         <div class="summary-line"><span>Итого ориентировочно</span><span>${money(subtotal())}</span></div>
       </div>
 
-      <button class="primary full-width" type="submit">${keyboardLaunch ? 'Отправить заявку боту' : 'Оформить и скопировать заявку'}</button>
-      <p class="checkout-note">${keyboardLaunch ? 'После отправки бот получит заявку и ответит в чате.' : 'Заявка сохранится в «Заказах» и скопируется для отправки менеджеру.'}</p>
+      <button class="primary full-width" type="submit">${keyboardLaunch ? 'Отправить заявку боту' : 'Сохранить и скопировать заявку'}</button>
+      <p class="checkout-note">${keyboardLaunch ? 'После отправки бот получит заявку и ответит в чате.' : 'Заявка не отправляется автоматически. Скопируй текст и передай его магазину.'}</p>
     </form>`, 'checkout');
 }
 
@@ -1386,7 +1403,7 @@ async function submitOrder(form) {
   const historyEntry = {
     shortId,
     createdAt: new Date().toLocaleString('ru-RU', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }),
-    modeLabel: keyboardLaunch ? 'Отправлена боту' : 'Оформлена',
+    modeLabel: keyboardLaunch ? 'Передана боту' : 'Не отправлена',
     items: order.items,
     addons: order.addons,
     total: order.total,
@@ -1406,11 +1423,20 @@ async function submitOrder(form) {
   saveState();
 
   if (keyboardLaunch && tg?.sendData) {
+    const previousCart = cart;
+    const previousAddons = selectedAddons;
     try {
+      cart = {};
+      selectedAddons = [];
+      saveState();
       tg.sendData(JSON.stringify(order));
       return;
     } catch (err) {
       console.warn('Telegram sendData failed', err);
+      cart = previousCart;
+      selectedAddons = previousAddons;
+      historyEntry.modeLabel = 'Не отправлена';
+      saveState();
     }
   }
 
@@ -1435,7 +1461,7 @@ function showOrderSuccess(entry, copied) {
     </div>
     <div class="success-box">
       <div class="success-icon">${svg('check')}</div>
-      <h2>Заявка готова</h2>
+      <h2>Заявка сохранена</h2>
       <p>${copied ? 'Текст заявки скопирован в буфер обмена — просто вставь его в чат с магазином. Также заказ сохранён во вкладке «Заказы».' : 'Заявка сохранена во вкладке «Заказы». Скопируй текст ниже и отправь менеджеру.'}</p>
       <div class="success-actions">
         <button type="button" class="primary full-width" data-action="copy-last-order">${svg('copy')} ${copied ? 'Скопировать ещё раз' : 'Скопировать заявку'}</button>
