@@ -225,9 +225,9 @@ function applyTheme(value, manual = false) {
   document.documentElement.dataset.theme = theme;
   document.getElementById('theme-icon').setAttribute('href', theme === 'dark' ? '#i-sun' : '#i-moon');
   document.querySelector('.theme-button').setAttribute('aria-label', theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему');
-  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#171a18' : '#ffffff';
+  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#171717' : '#ffffff';
   if (manual) { try { localStorage.setItem('ng_theme', theme); } catch {} }
-  try { tg?.setHeaderColor?.(theme === 'dark' ? '#171a18' : '#ffffff'); tg?.setBackgroundColor?.(theme === 'dark' ? '#171a18' : '#ffffff'); } catch {}
+  try { tg?.setHeaderColor?.(theme === 'dark' ? '#171717' : '#ffffff'); tg?.setBackgroundColor?.(theme === 'dark' ? '#171717' : '#ffffff'); } catch {}
   updateMapTiles(theme);
 }
 applyTheme(themePreference() || (tg?.colorScheme === 'dark' || matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
